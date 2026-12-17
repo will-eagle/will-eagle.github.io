@@ -120,8 +120,9 @@ projects:
     chips: [δ18O / δ2H, Mg/Ca · Sr/Ca, Geochemical modeling, Speleothem paleoclimate]
     page:
 
-# 02 Field. Photos appear in this order in a masonry grid. Use "video:" in
-# place of "image:" for a short looping clip.
+# 02 Field. A compact mosaic of 5 tiles; each tile slowly cross-fades through
+# these photos (staggered, every few seconds). Order doesn't matter much; the
+# first five are what shows when the page loads. Add or remove freely.
 field:
   - image: /assets/img/site/devils-evening.jpg
     caption: Devils River, Val Verde County · Sep 2026
@@ -129,9 +130,6 @@ field:
     caption: Urban hydrology, water quality sampling on the Colorado River · Sep 2026
   - image: /assets/img/site/radon-cart.jpg
     caption: Running the downhole camera, Brewster County outside Big Bend · Dec 2025
-  - video: /assets/video/comal-springs.mp4
-    poster: /assets/img/site/comal-poster.jpg
-    caption: Comal Springs, New Braunfels · May 2026
   - image: /assets/img/site/marathon-well.jpg
     caption: Well sampling south of Marathon · Dec 2025
   - image: /assets/img/site/geophysics-survey.jpg
@@ -156,6 +154,40 @@ field:
     caption: Overnight sampling, Austin · Sep 2026
   - image: /assets/img/site/california-critical-zone.jpg
     caption: Geomorphology field trip, Northern California · Feb 2026
+  - image: /assets/img/site/g-pecos-canyon.jpg
+    caption: Pecos River canyon, Terrell County · Oct 2026
+  - image: /assets/img/site/g-persimmon-gap.jpg
+    caption: Mapping near Persimmon Gap, Big Bend · Nov 2025
+  - image: /assets/img/site/g-independence-creek.jpg
+    caption: Independence Creek, Terrell County · Oct 2026
+  - image: /assets/img/site/g-devils-bedrock.jpg
+    caption: Devils River bedrock channel · Sep 2026
+  - image: /assets/img/site/g-pecos-class.jpg
+    caption: Applied Karst Hydrogeology class on the Lower Pecos · Oct 2026
+  - image: /assets/img/site/g-brewster-ridge.jpg
+    caption: Brewster County · Dec 2025
+  - image: /assets/img/site/g-upper-devils.jpg
+    caption: Upper Devils River · Sep 2026
+  - image: /assets/img/site/g-hill-country-canyon.jpg
+    caption: Spring-fed canyon, Hill Country · May 2025
+  - image: /assets/img/site/g-drill-rig.jpg
+    caption: Drill rig, Brewster County · Dec 2025
+  - image: /assets/img/site/g-spring-pool-palms.jpg
+    caption: Spring-fed pool, Terrell County · Oct 2026
+  - image: /assets/img/site/g-big-bend-sketch.jpg
+    caption: Field sketch, Big Bend National Park · Nov 2025
+  - image: /assets/img/site/g-creek-survey.jpg
+    caption: Creek survey, Brewster County · Sep 2026
+  - image: /assets/img/site/g-comal-well-visit.jpg
+    caption: Groundwater well visit, Comal County · May 2025
+  - image: /assets/img/site/g-pecos-hike.jpg
+    caption: Hiking down to the Pecos River · Oct 2026
+  - image: /assets/img/site/g-brewster-overlook.jpg
+    caption: Brewster County · Dec 2025
+  - image: /assets/img/site/g-brewster-valley.jpg
+    caption: Brewster County · Sep 2026
+  - image: /assets/img/site/g-krause-springs.jpg
+    caption: Krause Springs · Sep 2026
 
 # 03 Abstracts & presentations, newest first.
 # pdf: path to a file in assets/pdf/ · doi: the bare DOI · link: abstract page
@@ -207,9 +239,11 @@ abstracts:
     doi: 10.1130/abs/2025NE-407530
     link:
 
-# 04 Blog: the newest posts are pulled in automatically from _posts/.
+# Featured blog post, shown under the About text. Set "featured" to the post's
+# file name without the date (e.g. gsa-connects for 2025-10-01-gsa-connects.md).
+# Leave it blank to feature the newest post automatically.
 blog:
-  count: 3
+  featured:
 
 # 05 Teaching & mentoring
 teaching:

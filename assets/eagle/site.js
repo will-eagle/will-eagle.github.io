@@ -51,12 +51,14 @@
       document.body.style.overflow = 'hidden';
       box.querySelector('.lightbox-close').focus();
     }
+    window.__eagleOpen = open;
     function close() {
       box.hidden = true; bImg.removeAttribute('src');
       document.body.style.overflow = '';
       if (lastFocus) lastFocus.focus();
     }
     document.querySelectorAll('img[data-zoom], .prose img').forEach(function (img) {
+      if (img.closest('.m-tile')) return;
       img.setAttribute('tabindex', '0');
       function go() {
         var fig = img.closest('figure');
@@ -69,6 +71,87 @@
     box.addEventListener('click', function (e) { if (e.target !== bImg) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
   }
+
+  // Field mosaic: each tile slowly cross-fades to another photo, staggered
+  (function () {
+    var mosaic = document.querySelector('.mosaic');
+    var data = document.getElementById('field-photos');
+    if (!mosaic || !data) return;
+    var tiles = Array.prototype.slice.call(mosaic.querySelectorAll('.m-tile'));
+    var pool = [];
+    try { pool = JSON.parse(data.textContent); } catch (e) { return; }
+
+    // Open the photo currently shown in a tile
+    tiles.forEach(function (t) {
+      t.addEventListener('click', function () {
+        var imgs = t.querySelectorAll('img');
+        var top = imgs[imgs.length - 1];
+        var cap = t.querySelector('figcaption').textContent;
+        if (window.__eagleOpen) window.__eagleOpen(top.dataset.full || top.currentSrc || top.src, cap);
+      });
+    });
+
+    if (pool.length <= tiles.length) return;
+    // Shuffle everything after the photos already on screen
+    for (var k = pool.length - 1; k > tiles.length; k--) {
+      var r = tiles.length + Math.floor(Math.random() * (k - tiles.length + 1));
+      var tmp = pool[k]; pool[k] = pool[r]; pool[r] = tmp;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var useWebp = mosaic.dataset.webp === '1';
+    function srcFor(p, big) {
+      if (!useWebp || !/\.(jpe?g|png)$/i.test(p.src)) return p.src;
+      return p.src.replace(/\.(jpe?g|png)$/i, big ? '-1400.webp' : '-800.webp');
+    }
+    var showing = tiles.map(function (t, i) { return i; });
+    var next = tiles.length;
+    var visible = false;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(mosaic);
+    } else { visible = true; }
+
+    function pick() {
+      for (var k = 0; k < pool.length; k++) {
+        var i = next % pool.length; next++;
+        if (showing.indexOf(i) === -1) return i;
+      }
+      return -1;
+    }
+    function swap(ti) {
+      if (!visible || document.hidden) return;
+      var pi = pick(); if (pi < 0) return;
+      var t = tiles[ti], p = pool[pi];
+      var img = new Image();
+      img.className = 'm-next';
+      img.alt = p.caption;
+      img.decoding = 'async';
+      img.dataset.full = p.src;
+      img.onload = function () {
+        t.insertBefore(img, t.querySelector('figcaption'));
+        var cap = t.querySelector('figcaption');
+        cap.classList.add('fade');
+        requestAnimationFrame(function () { requestAnimationFrame(function () { img.classList.add('on'); }); });
+        setTimeout(function () {
+          cap.textContent = p.caption; cap.classList.remove('fade');
+          // drop everything under the new photo
+          Array.prototype.slice.call(t.children).forEach(function (el) {
+            if (el !== img && el !== cap) t.removeChild(el);
+          });
+        }, 1700);
+        showing[ti] = pi;
+      };
+      img.src = srcFor(p, ti === 0);
+    }
+    // Each tile changes on its own clock: 6-10 s, starting at staggered times
+    tiles.forEach(function (t, ti) {
+      var period = 6000 + Math.random() * 4000;
+      setTimeout(function () {
+        swap(ti);
+        setInterval(function () { swap(ti); }, period);
+      }, 2500 + ti * 1700 + Math.random() * 1500);
+    });
+  })();
 
   // Respect reduced-motion: leave videos paused on their poster frame
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

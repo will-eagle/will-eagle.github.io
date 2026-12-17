@@ -31,6 +31,23 @@ layout: eagle-base
   <div class="about-text">
     <p class="label">About</p>
     <div class="bio">{{ content }}</div>
+    {% assign fp = nil %}
+    {% if h.blog.featured and h.blog.featured != '' %}{% assign fp = site.posts | where: 'slug', h.blog.featured | first %}{% endif %}
+    {% unless fp %}{% assign fp = site.posts | first %}{% endunless %}
+    {% if fp %}
+    <a class="featured-post reveal" href="{{ fp.url | relative_url }}">
+      <div class="fp-thumb{% unless fp.thumbnail %} empty{% endunless %}">
+        {% if fp.thumbnail %}{% assign fth = fp.thumbnail | prepend: '/' | replace: '//', '/' %}{% include eagle-img.liquid src=fth alt='' sizes='(max-width: 760px) 100vw, 300px' %}{% else %}<span>{{ fp.date | date: '%Y' }}</span>{% endif %}
+      </div>
+      <div class="fp-body">
+        <p class="tag">From the blog · {{ fp.date | date: '%B %-d, %Y' }}</p>
+        <h3>{{ fp.title }}</h3>
+        {% if fp.description %}<p>{{ fp.description }}</p>{% endif %}
+        <span class="more">Read the post →</span>
+      </div>
+    </a>
+    <p class="fp-all"><a href="{{ '/blog/' | relative_url }}">All posts →</a></p>
+    {% endif %}
   </div>
   <aside class="about-side">
     <figure class="portrait reveal">
@@ -72,24 +89,40 @@ layout: eagle-base
   <div class="wrap">
     <h2 class="section-title light"><span>02</span>In the Field</h2>
     <p class="section-intro">Springs, wells, rivers, and caves, from the Hill Country out to the Trans-Pecos and beyond.</p>
-    <div class="gallery">
-      {% for g in h.field %}
-        <figure class="tile reveal">
-          {% if g.video %}
-            <video autoplay muted loop playsinline preload="none" poster="{{ g.poster | relative_url }}" aria-label="{{ g.caption }}"><source src="{{ g.video | relative_url }}" type="video/mp4"></video>
-          {% else %}
-            {% include eagle-img.liquid src=g.image alt=g.caption sizes='(max-width: 760px) 50vw, 380px' zoom=true %}
-          {% endif %}
+    <div class="mosaic" data-webp="{% if site.imagemagick.enabled %}1{% endif %}">
+      {% for g in h.field limit: 5 %}
+        <figure class="m-tile m{{ forloop.index }}">
+          {% if forloop.first %}{% assign msz = '(max-width: 760px) 100vw, 580px' %}{% else %}{% assign msz = '(max-width: 760px) 50vw, 290px' %}{% endif %}
+          {% include eagle-img.liquid src=g.image alt=g.caption sizes=msz zoom=true %}
           <figcaption>{{ g.caption }}</figcaption>
         </figure>
       {% endfor %}
     </div>
+    <script type="application/json" id="field-photos">[{% for g in h.field %}{% if g.image %}{"src":{{ g.image | relative_url | jsonify }},"caption":{{ g.caption | jsonify }}}{% unless forloop.last %},{% endunless %}{% endif %}{% endfor %}]</script>
+  </div>
+</section>
+
+<!-- TEACHING -->
+<section class="teaching-band" id="teaching">
+  <div class="wrap">
+  <h2 class="section-title"><span>03</span>Teaching &amp; Mentoring</h2>
+  <div class="teach-grid">
+    {% for t in h.teaching %}
+      <article class="teach reveal">
+        {% if t.image %}<figure>{% include eagle-img.liquid src=t.image alt=t.caption sizes='(max-width: 760px) 100vw, (max-width: 960px) 50vw, 360px' zoom=true %}<figcaption>{{ t.caption }}</figcaption></figure>{% endif %}
+        <p class="tag">{{ t.role }}</p>
+        <h3>{{ t.title }}</h3>
+        <p>{{ t.text }}</p>
+        {% if t.link %}<a class="more" href="{{ t.link | relative_url }}" target="_blank" rel="noopener">{{ t.link_label | default: 'Learn more →' }}</a>{% endif %}
+      </article>
+    {% endfor %}
+  </div>
   </div>
 </section>
 
 <!-- ABSTRACTS -->
 <section class="abstracts wrap" id="abstracts">
-  <h2 class="section-title"><span>03</span>Abstracts &amp; Presentations</h2>
+  <h2 class="section-title"><span>04</span>Abstracts &amp; Presentations</h2>
   <ol class="abs-list">
     {% for a in h.abstracts %}
       <li class="abs reveal">
@@ -110,40 +143,10 @@ layout: eagle-base
   </ol>
 </section>
 
-<!-- BLOG -->
-<section class="blog-home" id="blog">
-  <div class="wrap">
-    <h2 class="section-title"><span>04</span>From the Blog</h2>
-    <div class="post-grid">
-      {% assign n = h.blog.count | default: 3 %}
-      {% for post in site.posts limit: n %}
-        {% include eagle-post-card.liquid post=post %}
-      {% endfor %}
-    </div>
-    <p class="aside-link"><a href="{{ '/blog/' | relative_url }}">All posts →</a></p>
-  </div>
-</section>
-
-<!-- TEACHING -->
-<section class="teaching wrap" id="teaching">
-  <h2 class="section-title"><span>05</span>Teaching &amp; Mentoring</h2>
-  <div class="teach-grid">
-    {% for t in h.teaching %}
-      <article class="teach reveal">
-        {% if t.image %}<figure>{% include eagle-img.liquid src=t.image alt=t.caption sizes='(max-width: 760px) 100vw, (max-width: 960px) 50vw, 360px' zoom=true %}<figcaption>{{ t.caption }}</figcaption></figure>{% endif %}
-        <p class="tag">{{ t.role }}</p>
-        <h3>{{ t.title }}</h3>
-        <p>{{ t.text }}</p>
-        {% if t.link %}<a class="more" href="{{ t.link | relative_url }}" target="_blank" rel="noopener">{{ t.link_label | default: 'Learn more →' }}</a>{% endif %}
-      </article>
-    {% endfor %}
-  </div>
-</section>
-
 <!-- BEYOND -->
 <section class="beyond" id="beyond">
   <div class="wrap">
-    <h2 class="section-title light"><span>06</span>Beyond the Lab</h2>
+    <h2 class="section-title light"><span>05</span>Beyond the Lab</h2>
     <p class="section-intro">{{ h.beyond.text }}</p>
     <div class="strip">
       {% for b in h.beyond.photos %}

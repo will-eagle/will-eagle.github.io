@@ -24,7 +24,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:68px}
 body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img,video{display:block;max-width:100%}
-picture{display:contents}
+picture{display:block}
 a{color:inherit}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
 
@@ -150,7 +150,7 @@ figcaption{font:11.5px/1.45 var(--mono);color:var(--muted);margin-top:9px}
 .post-card{display:flex;flex-direction:column;background:var(--card);text-decoration:none;border-radius:2px;overflow:hidden;transition:transform .2s,box-shadow .2s}
 .post-card:hover{transform:translateY(-3px);box-shadow:0 20px 40px -24px rgba(15,29,25,.45)}
 .post-thumb{aspect-ratio:4/3;overflow:hidden;background:var(--ink-2)}
-.post-thumb img{width:100%;height:100%;object-fit:cover}
+.post-thumb picture,.post-thumb img{width:100%;height:100%;object-fit:cover}
 .post-thumb.empty{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--teal-deep),var(--ink))}
 .post-thumb.empty span{font:300 54px var(--serif);color:rgba(255,255,255,.3)}
 .post-card-body{padding:22px 24px 26px}
@@ -188,7 +188,7 @@ figcaption{font:11.5px/1.45 var(--mono);color:var(--muted);margin-top:9px}
 /* ---------- post / project pages ---------- */
 .post-hero{position:relative;min-height:46vh;display:flex;align-items:flex-end;background:var(--ink);color:#fff;overflow:hidden;padding-top:90px}
 .post-hero.has-img{min-height:62vh}
-.post-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.post-hero picture,.post-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .post-hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,29,25,.55) 0%,rgba(15,29,25,.25) 40%,rgba(15,29,25,.88) 100%)}
 .post-hero:not(.has-img) .post-hero-shade{background:radial-gradient(ellipse at 80% 0%,rgba(143,214,200,.18),transparent 60%)}
 .post-hero-inner{position:relative;width:100%;padding-bottom:56px}
@@ -226,12 +226,11 @@ figcaption{font:11.5px/1.45 var(--mono);color:var(--muted);margin-top:9px}
 .lightbox-close{position:absolute;top:14px;right:22px;background:none;border:0;color:#fff;font:300 44px/1 var(--sans);cursor:pointer}
 
 /* ---------- reveal ---------- */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
-.no-js .reveal{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none;transition:none}
+  .js .reveal{opacity:1;transform:none;transition:none}
   .scroll-cue span{animation:none}
 }
 
@@ -248,7 +247,7 @@ figcaption{font:11.5px/1.45 var(--mono);color:var(--muted);margin-top:9px}
   body{font-size:16px}
   .wrap{padding:0 20px}
   .nav{padding:14px 20px}.nav.scrolled,.nav.solid{padding:12px 20px;background:rgba(15,29,25,.96);backdrop-filter:none;-webkit-backdrop-filter:none}
-  .reveal{transform:none;transition:opacity .5s ease}
+  .js .reveal{transform:none;transition:opacity .5s ease}
   .nav-toggle{display:block;color:inherit}
   .nav nav{position:fixed;top:56px;left:0;right:0;flex-direction:column;gap:0;background:rgba(15,29,25,.97);padding:8px 20px 18px;transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
   .nav nav a{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px}
@@ -274,4 +273,39 @@ figcaption{font:11.5px/1.45 var(--mono);color:var(--muted);margin-top:9px}
   .post-grid,.teach-grid{grid-template-columns:1fr}
   .prose p,.prose li{font-size:18px}
   .post-nav a{font-size:17px}
+}
+
+/* ---------- featured post (About) ---------- */
+.featured-post{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center;margin-top:34px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:3px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.featured-post:hover{transform:translateY(-2px);box-shadow:0 18px 36px -24px rgba(15,29,25,.45)}
+.fp-thumb{aspect-ratio:4/3;overflow:hidden;border-radius:2px;background:var(--ink-2)}
+.fp-thumb picture,.fp-thumb img{width:100%;height:100%;object-fit:cover}
+.fp-thumb.empty{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--teal-deep),var(--ink))}
+.fp-thumb.empty span{font:300 40px var(--serif);color:rgba(255,255,255,.35)}
+.fp-body h3{font-size:24px;margin-bottom:6px}
+.fp-body p:not(.tag){font-size:15px;color:var(--muted);margin-bottom:10px}
+.fp-body .more{font:500 13px var(--mono);color:var(--teal)}
+.fp-all{margin-top:12px;font:500 13px var(--mono)}
+.fp-all a{color:var(--teal)}
+
+/* ---------- rotating field mosaic ---------- */
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,240px);gap:12px}
+.m-tile{position:relative;overflow:hidden;border-radius:2px;background:var(--ink-2);margin:0;cursor:zoom-in}
+.m1{grid-column:span 2;grid-row:span 2}
+.m-tile picture,.m-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.m-tile img.m-next{opacity:0;transition:opacity 1.6s ease}
+.m-tile img.m-next.on{opacity:1}
+.m-tile figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:30px 12px 10px;color:#eef2ee;background:linear-gradient(180deg,rgba(15,29,25,0),rgba(15,29,25,.8));font-size:11px;transition:opacity .8s ease;pointer-events:none;z-index:2}
+.m-tile figcaption.fade{opacity:0}
+
+/* ---------- teaching band ---------- */
+.teaching-band{background:var(--paper-2);padding:110px 0}
+.teaching-band .section-title{margin-bottom:48px}
+
+@media (max-width:760px){
+  .featured-post{grid-template-columns:1fr;gap:14px}
+  .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:240px 150px 150px;gap:8px}
+  .m1{grid-column:span 2;grid-row:span 1}
+  .m-tile:not(.m1) figcaption{display:none}
+  .teaching-band{padding:80px 0}
 }
