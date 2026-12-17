@@ -1,0 +1,21 @@
+---
+layout: eagle-base
+solid_nav: true
+body_class: is-post
+---
+<article class="post-page">
+  {% assign hero = page.hero_img | default: page.img %}{% if page.hero_img == 'none' %}{% assign hero = nil %}{% endif %}
+  <header class="post-hero{% if hero %} has-img{% endif %}">
+    {% if hero %}<img class="post-hero-img" src="{{ hero | relative_url }}" alt="">{% endif %}
+    <div class="post-hero-shade"></div>
+    <div class="wrap post-hero-inner">
+      <p class="kicker"><a href="{{ '/#research' | relative_url }}">Research</a></p>
+      <h1>{{ page.title }}</h1>
+      {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+    </div>
+  </header>
+  <div class="wrap prose">
+    {{ content }}
+  </div>
+  <nav class="wrap post-nav"><a href="{{ '/#research' | relative_url }}"><span class="tag">←</span>Back to research</a></nav>
+</article>

@@ -1,0 +1,11 @@
+{% assign p = include.post %}
+<a class="post-card reveal" href="{{ p.url | relative_url }}">
+  <div class="post-thumb{% unless p.thumbnail %} empty{% endunless %}">
+    {% if p.thumbnail %}<img src="{{ p.thumbnail | relative_url }}" alt="" loading="lazy">{% else %}<span>{{ p.date | date: '%Y' }}</span>{% endif %}
+  </div>
+  <div class="post-card-body">
+    <p class="tag">{{ p.date | date: '%B %-d, %Y' }}</p>
+    <h3>{{ p.title }}</h3>
+    {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+  </div>
+</a>

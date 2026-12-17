@@ -1,5 +1,6 @@
 ---
-layout: page
+layout: eagle-page
+hero_img: none
 title: GIS Maps & Spatial Analysis
 description: A collection of cartographic layouts and spatial analyses
 img: assets/img/gis/BBRfirerisk.jpg

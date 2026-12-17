@@ -1,0 +1,260 @@
+# =============================================================================
+# Content for the home page (layout: eagle-home).
+# Everything here is plain text you can edit. Image paths are relative to the
+# site root. To add a project, gallery photo, abstract, etc., copy a block.
+# =============================================================================
+
+cv: /assets/pdf/CV_will_eagle5-7-2026.pdf
+
+hero:
+  kicker: Karst Hydrogeology · Surface Water–Groundwater · Texas
+  lede: >-
+    Hydrogeology, from the ground up. I combine geologic mapping with
+    geophysics, tracers, and sensors to understand how geology and water
+    interact across Texas.
+  video: /assets/video/hero-west-texas-slow.mp4
+  # video_tall: optional second clip for phones held upright
+  poster: /assets/img/site/hero-west-texas-poster.jpg
+  caption: Big Bend country south of Marathon, Texas · December 2025
+
+# About: the bio text itself comes from _pages/about.md (written by Will).
+about:
+  portrait: /assets/img/site/portrait.jpg
+  portrait_caption: Kachemak Bay, Alaska · Undergraduate Honors Field Trip · 2026
+  facts:
+    - label: Based
+      value: Austin, Texas
+    - label: Research home
+      value: Bureau of Economic Geology, UT Austin
+    - label: Education
+      value: B.S. Geology, UT Austin Jackson School of Geosciences (2026)
+    - label: Interests
+      value: Karst hydrogeology, SW/GW interaction, geochemical tracers, paleoclimate
+    - label: Field tools
+      value: Geochemical sampling, RAD8 radon, dye tracing, FlowTracker2/ADCP, ERT, sensors and telemetry, tree coring
+    - label: Code
+      value: Python, ArcGIS Pro, R (dplR)
+    - label: Honors
+      value: >-
+        Udall Scholarship (2024)<br>Outstanding Hydrogeology Field Camp
+        Undergraduate (2025)<br>Guy E. Green Endowed Presidential Scholarship (2024–25)
+
+# 01 Research. "link" (optional) overrides "page". "page" is the file name (without .md) of a page in _projects/,
+# if one exists; leave it blank to hide the "Read more" link.
+projects:
+  - title: Surface Water–Groundwater Interaction on the Devils River, West Texas
+    tag: Radon-222 · Discharge · Val Verde County
+    image: /assets/img/site/devils-dolan-falls.jpg
+    alt: Water pouring over limestone ledges at Dolan Falls on the Devils River
+    caption: Dolan Falls, Devils River · Sep 2026
+    blurb: >-
+      The Devils River is a spring-fed karst river on the southwestern Edwards
+      Plateau and a major source of inflow to Amistad International Reservoir.
+      In collaboration with the Texas Water Development Board, our team at the
+      BEG is working to understand the coupled surface-water/groundwater system
+      by combining geologic mapping, geochemistry, and field
+      measurements/instrumentation.
+    chips: [Radon-222, RAD8, ADCP, FINIFLUX, Python]
+    page:
+
+  - title: Losing Reaches of the Guadalupe & Blanco Rivers
+    tag: Fault-controlled recharge · Hill Country
+    image: /assets/img/site/guadalupe-paddle.jpg
+    alt: Bald cypress lining the Guadalupe River above Canyon Lake
+    caption: Guadalupe River above Canyon Lake · Aug 2026
+    blurb: >-
+      Between two stream gauges, a critical reach of the Guadalupe River loses
+      water into a fault zone. I'm pairing it with a losing reach of the Blanco River to
+      compare how faults control where Hill Country rivers recharge the aquifers
+      beneath them. The work combines long-term gauge records, discharge
+      measurements, and new logger deployments at nearby springs.
+    chips: [Gain–loss, Stream gauging, Structural controls]
+    page:
+
+  - title: Karst Hydrogeology & Bald Cypress Tree Rings
+    tag: Dendrochronology · Pedernales River Basin
+    image: /assets/img/site/cypress-coring.jpg
+    alt: Will coring a large bald cypress beside a Hill Country creek
+    caption: Coring bald cypress, Pedernales River
+    blurb: >-
+      Bald cypress along spring-fed Hill Country creeks hold centuries-long
+      records of central Texas drought. I found that trees fed by perennial
+      springs barely record droughts, while trees on ephemeral springs barely
+      record wet years. That asymmetry means existing Edwards Plateau drought
+      reconstructions likely underestimate past droughts.
+    chips: [Tree rings, scPDSI, dplR, Honors thesis]
+    page: tree-rings
+    # Set link to the thesis PDF (e.g. /assets/pdf/Eagle_2026_Honors_Thesis.pdf)
+    # or its repository URL; it then replaces the "Read the full project" link.
+    link: /assets/pdf/Eagle_2026_Honors_Thesis.pdf
+    link_label: Read the full thesis →
+
+  - title: Hydrogeochemistry of the Pedernales Basin
+    tag: Water quality · UT Hill Country Field Station
+    image: /assets/img/site/ped-sampling.jpg
+    alt: Will sampling stream water among limestone boulders
+    caption: Sampling at the Hill Country Field Station
+    blurb: >-
+      From 2023 to 2024 I established more than 20 surface-water monitoring
+      sites at the UT Hill Country Field Station and led monthly sampling
+      campaigns. Major-ion and trace-element chemistry let us characterize
+      baseline water quality, hydrochemical facies, and groundwater flow paths.
+      The project now continues with a graduate student, and it set up my
+      tree-ring work in the same creeks.
+    chips: [Major ions, Trace elements, Hydrochemical facies]
+    page: hill_country_water_quality
+
+  - title: "Sitting Bull Falls: Geochemistry of Water in an Arid Cave"
+    tag: Stable isotopes · Trace elements · Sitting Bull Falls Cave, New Mexico
+    image: /assets/img/site/sbf-pcp-curve.png
+    alt: Scatter plot of calcium against Mg/Ca for Sitting Bull Falls water samples, following a modeled prior calcite precipitation curve
+    caption: Spring, stream, and cave waters following a modeled PCP curve
+    blurb: >-
+      Prior calcite precipitation (PCP) in the epikarst overprints the climate
+      signals that speleothems record. Using two years of monitoring data from
+      Sitting Bull Falls Cave in New Mexico's Guadalupe Mountains, I paired an
+      isotope-based evaporation model with trace-element PCP modeling to separate
+      its physical drivers. About 20–40% of calcite precipitates out before the
+      water reaches the cave drips, driven mainly by CO2 degassing in the epikarst,
+      while evaporation contributes almost nothing.
+    chips: [δ18O / δ2H, Mg/Ca · Sr/Ca, Geochemical modeling, Speleothem paleoclimate]
+    page:
+
+# 02 Field. Photos appear in this order in a masonry grid. Use "video:" in
+# place of "image:" for a short looping clip.
+field:
+  - image: /assets/img/site/devils-evening.jpg
+    caption: Devils River, Val Verde County · Sep 2026
+  - image: /assets/img/site/discharge-wading.jpg
+    caption: Urban hydrology, water quality sampling on the Colorado River · Sep 2026
+  - image: /assets/img/site/radon-cart.jpg
+    caption: Running the downhole camera, Brewster County outside Big Bend · Dec 2025
+  - video: /assets/video/comal-springs.mp4
+    poster: /assets/img/site/comal-poster.jpg
+    caption: Comal Springs, New Braunfels · May 2026
+  - image: /assets/img/site/marathon-well.jpg
+    caption: Well sampling south of Marathon · Dec 2025
+  - image: /assets/img/site/geophysics-survey.jpg
+    caption: Near-surface geophysics, Brewster County · Sep 2026
+  - image: /assets/img/site/pecos-overlook.jpg
+    caption: Above Independence Creek, Terrell County · Oct 2026
+  - image: /assets/img/site/cypress-crosssection.jpg
+    caption: Sampling downed bald cypress, upper Guadalupe River · Aug 2025
+  - image: /assets/img/site/pecos-spring-pool.jpg
+    caption: Lower Pecos River · Oct 2026
+  - image: /assets/img/site/cave-work.jpg
+    caption: Cave monitoring trip, central Texas · 2025
+  - image: /assets/img/site/santa-elena-sketch.jpg
+    caption: Field sketching at Santa Elena Canyon, Big Bend · Nov 2025
+  - image: /assets/img/site/yellowstone.jpg
+    caption: Upper Geyser Basin, Yellowstone · Jul 2026
+  - image: /assets/img/site/core-research-center.jpg
+    caption: Preparing a core from the Devils River, BEG Core Research Center · Nov 2026
+  - image: /assets/img/site/california-coring.jpg
+    caption: Tree coring, Colusa County, California · Aug 2025
+  - image: /assets/img/site/night-sampling.jpg
+    caption: Overnight sampling, Austin · Sep 2026
+  - image: /assets/img/site/california-critical-zone.jpg
+    caption: Geomorphology field trip, Northern California · Feb 2026
+
+# 03 Abstracts & presentations, newest first.
+# pdf: path to a file in assets/pdf/ · doi: the bare DOI · link: abstract page
+abstracts:
+  - year: 2026
+    type: Talk
+    title: Locating and Quantifying Spring Inflows to the Devils River, Texas, Using Radon-222 and Discharge
+    authors: Eagle, W., Gary, M. O., Hunt, B.
+    meeting: AGU Fall Meeting 2026, San Francisco
+    pdf: /assets/pdf/Eagle_AGU2026_DevilsRiver_radon_talk.pdf
+    pdf_label: Slides
+    doi:
+    link:
+  - year: 2026
+    type: Poster
+    title: Bald Cypress Tree-ring Climate Signals Modulated by Karst Hydrogeology
+    authors: Eagle, W., Abella-Gutiérrez, J., Banner, J., Janelle, A., Black, B.
+    meeting: AGU Fall Meeting 2026, San Francisco
+    pdf: /assets/pdf/Eagle_AGU2026_TreeRings_poster.pdf
+    pdf_label: Poster
+    doi:
+    link:
+  - year: 2026
+    type: Poster
+    title: Evaluating Radon-222 Baseline Occurrence and Variability in Central Texas Springs
+    authors: Hunt, A. B., Eagle, W., Hunt, B. B., Gary, M. O.
+    meeting: GSA Connects 2026, Denver
+    note: Co-author; presented by Alexis Hunt.
+    pdf:
+    doi: 10.1130/abs/2026AM-21868
+    link: https://gsameetings.secure-platform.com/connects26/solicitations/103015/sessiongallery/schedule/items/96335/application/21868
+  - year: 2025
+    type: Poster
+    title: Reconstructing Climate Variability in the Pedernales River Basin, Central Texas
+    authors: Eagle, W., Abella-Gutiérrez, J., Banner, J., Janelle, A.
+    meeting: GSA Connects 2025, San Antonio
+    note: Also presented at the Texas Climate Conference, Texas Water Resources Network Meeting, and JSG Research Symposium.
+    pdf: /assets/pdf/EagleGSA2025_FINALsharing.pdf
+    pdf_label: Poster
+    doi: 10.1130/abs/2025AM-10392
+    link:
+  - year: 2025
+    type: Lightning talk
+    title: Measuring Carbon Isotopic Variations and Their Relationship to Dolomitization in the Jefferson Formation (Late Devonian)
+    authors: Thompson, T., Quinton, P., Rygel, M., Eagle, W., Keller, M., Murphy, K., Rudlaff, J.
+    meeting: GSA Northeastern/North-Central Joint Section Meeting 2025, Erie
+    note: Co-author (field data and abstract); presented by Talon Thompson.
+    pdf:
+    doi: 10.1130/abs/2025NE-407530
+    link:
+
+# 04 Blog: the newest posts are pulled in automatically from _posts/.
+blog:
+  count: 3
+
+# 05 Teaching & mentoring
+teaching:
+  - title: Groundwater Field Methods & Applied Karst Hydrogeology
+    role: Instructional assistant (unofficial) · UT Austin · 2026
+    image: /assets/img/site/pecos-class-gauging.jpg
+    caption: Applied Karst Hydrogeology class gauging the Pecos River · Oct 2026
+    text: >-
+      I assist with UT's Groundwater Field Methods and Applied Karst
+      Hydrogeology courses, teaching students to collect data in the field while
+      working on collaborative projects with Texas water scientists. Most
+      recently, the Applied Karst Hydrogeology class conducted a gain/loss and
+      geochemistry survey of the Pecos River in collaboration with Texas Parks
+      and Wildlife and Southwest Research Institute.
+    link: https://www.jsg.utexas.edu/texashydro
+    link_label: Explore our students' real-time monitoring data on the Texas Hydrology Hub →
+  - title: Undergraduate Research
+    role: Mentoring · Bureau of Economic Geology
+    image: /assets/img/site/krause-springs-sampling.jpg
+    caption: Sampling with Drew Leonard at Krause Springs · Sep 2026
+    text: >-
+      I am mentoring UT undergraduate Drew Leonard in his honors thesis study to
+      identify the source waters to Krause Springs, in collaboration with the
+      Central Texas Groundwater Conservation District and the Meadows Center for
+      the Environment.
+  - title: Public Outreach
+    role: Texas Water Day 2026 · Bullock Texas State History Museum
+    image: /assets/img/site/texas-water-day.jpg
+    caption: Texas Water Day at the Bullock Museum · Sep 2026
+    text: >-
+      I tabled at Texas Water Day 2026, teaching kids about groundwater,
+      aquifers, and the karst beneath their feet. I also run hands-on activity
+      tables for UT's Hot Science – Cool Talks public lecture series.
+
+# 06 Beyond the lab
+beyond:
+  text: >-
+    When I'm not working, I'm usually somewhere in the Hill Country rock
+    climbing, caving, paddling, or fishing, or somewhere farther off.
+  photos:
+    - image: /assets/img/site/paddling-guadalupe.jpg
+      caption: Paddling the Guadalupe
+    - image: /assets/img/site/big-bend-hike.jpg
+      caption: Big Bend
+    - image: /assets/img/site/patagonia.jpg
+      caption: Patagonia
+    - image: /assets/img/site/alaska-snow.jpg
+      caption: Alaska

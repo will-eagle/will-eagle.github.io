@@ -1,5 +1,6 @@
 ---
-layout: page
+layout: eagle-page
+hero_img: /assets/img/site/cypress-coring.jpg
 title: Karst Hydrogeology & Bald Cypress Tree Rings
 description: Investigating how karst spring hydrology modulates bald cypress climate sensitivity in the Texas Hill Country
 img: assets/img/tree_rings/drought_conceptual_model_cartoonV3.jpg

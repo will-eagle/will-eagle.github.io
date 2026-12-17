@@ -1,0 +1,22 @@
+---
+layout: eagle-base
+solid_nav: true
+body_class: is-post
+---
+<section class="post-page">
+  <header class="post-hero">
+    <div class="post-hero-shade"></div>
+    <div class="wrap post-hero-inner">
+      <p class="kicker">Notes from the field, conferences, and everything in between</p>
+      <h1>Blog</h1>
+    </div>
+  </header>
+  <div class="wrap blog-index">
+    {{ content }}
+    <div class="post-grid">
+      {% for post in site.posts %}
+        {% include eagle-post-card.liquid post=post %}
+      {% endfor %}
+    </div>
+  </div>
+</section>

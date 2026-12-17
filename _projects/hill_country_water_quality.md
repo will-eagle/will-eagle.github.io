@@ -1,5 +1,6 @@
 ---
-layout: page
+layout: eagle-page
+hero_img: /assets/img/site/roy-creek.jpg
 title: Hydrogeochemistry of Hill Country Aquifers
 description: Applying geochemical tracers to characterize aquifer flow paths
 img: assets/img/water_sampling.jpg

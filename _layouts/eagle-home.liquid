@@ -1,0 +1,162 @@
+---
+layout: eagle-base
+---
+{% assign h = site.data.home %}
+{% assign email = site.data.socials.email %}
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <video class="hero-video" aria-hidden="true" autoplay muted loop playsinline preload="metadata" poster="{{ h.hero.poster | relative_url }}">
+    {% if h.hero.video_tall %}<source src="{{ h.hero.video_tall | relative_url }}" type="video/mp4" media="(max-aspect-ratio: 4/5)">{% endif %}
+    <source src="{{ h.hero.video | relative_url }}" type="video/mp4">
+  </video>
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <p class="kicker">{{ h.hero.kicker }}</p>
+    <h1>Will Eagle</h1>
+    <p class="lede">{{ h.hero.lede }}</p>
+    <div class="hero-links">
+      <a class="btn" href="#research">See the research</a>
+      <a class="btn ghost" href="mailto:{{ email }}">{{ email }}</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="{{ h.cv | relative_url }}" target="_blank" rel="noopener">CV</a>
+    </div>
+  </div>
+  <p class="hero-caption">{{ h.hero.caption }}</p>
+  <a class="scroll-cue" href="#about" aria-label="Scroll to About"><span></span></a>
+</section>
+
+<!-- ABOUT -->
+<section class="about wrap" id="about">
+  <div class="about-text">
+    <p class="label">About</p>
+    <div class="bio">{{ content }}</div>
+  </div>
+  <aside class="about-side">
+    <figure class="portrait reveal">
+      <img src="{{ h.about.portrait | relative_url }}" alt="Will Eagle on a beach with snow-capped mountains behind" loading="lazy">
+      <figcaption>{{ h.about.portrait_caption }}</figcaption>
+    </figure>
+    <dl class="facts">
+      {% for f in h.about.facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}
+    </dl>
+  </aside>
+</section>
+
+<!-- RESEARCH -->
+<section class="research" id="research">
+  <div class="wrap">
+    <h2 class="section-title"><span>01</span>Research</h2>
+    {% for p in h.projects %}
+      {% assign doc = nil %}
+      {% if p.page and p.page != '' %}{% assign doc = site.projects | where: 'slug', p.page | first %}{% endif %}
+      <article class="project{% cycle '', ' flip' %} reveal">
+        <figure class="project-media">
+          <div class="pm-frame"><img src="{{ p.image | relative_url }}" alt="{{ p.alt }}" loading="lazy" data-zoom></div>
+          <figcaption>{{ p.caption }}</figcaption>
+        </figure>
+        <div class="project-body">
+          <p class="tag">{{ p.tag }}</p>
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.blurb }}</p>
+          {% if p.chips %}<ul class="chips">{% for c in p.chips %}<li>{{ c }}</li>{% endfor %}</ul>{% endif %}
+          {% if p.link and p.link != '' %}<a class="more" href="{{ p.link | relative_url }}" target="_blank" rel="noopener">{{ p.link_label | default: 'Read more →' }}</a>{% elsif doc %}<a class="more" href="{{ doc.url | relative_url }}">Read the full project →</a>{% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- FIELD -->
+<section class="field" id="field">
+  <div class="wrap">
+    <h2 class="section-title light"><span>02</span>In the Field</h2>
+    <p class="section-intro">Springs, wells, rivers, and caves, from the Hill Country out to the Trans-Pecos and beyond.</p>
+    <div class="gallery">
+      {% for g in h.field %}
+        <figure class="tile reveal">
+          {% if g.video %}
+            <video autoplay muted loop playsinline preload="none" poster="{{ g.poster | relative_url }}" aria-label="{{ g.caption }}"><source src="{{ g.video | relative_url }}" type="video/mp4"></video>
+          {% else %}
+            <img src="{{ g.image | relative_url }}" alt="{{ g.caption }}" loading="lazy" data-zoom>
+          {% endif %}
+          <figcaption>{{ g.caption }}</figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ABSTRACTS -->
+<section class="abstracts wrap" id="abstracts">
+  <h2 class="section-title"><span>03</span>Abstracts &amp; Presentations</h2>
+  <ol class="abs-list">
+    {% for a in h.abstracts %}
+      <li class="abs reveal">
+        <div class="abs-meta"><span class="abs-year">{{ a.year }}</span><span class="abs-type">{{ a.type }}</span></div>
+        <div class="abs-main">
+          <h3>{{ a.title }}</h3>
+          <p class="abs-authors">{{ a.authors | replace: 'Eagle, W.', '<strong>Eagle, W.</strong>' }}</p>
+          <p class="abs-meeting">{{ a.meeting }}</p>
+          {% if a.note %}<p class="abs-note">{{ a.note }}</p>{% endif %}
+          <div class="abs-links">
+            {% if a.pdf and a.pdf != '' %}<a class="pill solid" href="{{ a.pdf | relative_url }}" target="_blank" rel="noopener">{{ a.pdf_label | default: 'PDF' }} ↓</a>{% endif %}
+            {% if a.doi and a.doi != '' %}<a class="pill" href="https://doi.org/{{ a.doi }}" target="_blank" rel="noopener">DOI {{ a.doi }}</a>{% endif %}
+            {% if a.link and a.link != '' %}<a class="pill" href="{{ a.link }}" target="_blank" rel="noopener">Abstract ↗</a>{% endif %}
+          </div>
+        </div>
+      </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<!-- BLOG -->
+<section class="blog-home" id="blog">
+  <div class="wrap">
+    <h2 class="section-title"><span>04</span>From the Blog</h2>
+    <div class="post-grid">
+      {% assign n = h.blog.count | default: 3 %}
+      {% for post in site.posts limit: n %}
+        {% include eagle-post-card.liquid post=post %}
+      {% endfor %}
+    </div>
+    <p class="aside-link"><a href="{{ '/blog/' | relative_url }}">All posts →</a></p>
+  </div>
+</section>
+
+<!-- TEACHING -->
+<section class="teaching wrap" id="teaching">
+  <h2 class="section-title"><span>05</span>Teaching &amp; Mentoring</h2>
+  <div class="teach-grid">
+    {% for t in h.teaching %}
+      <article class="teach reveal">
+        {% if t.image %}<figure><img src="{{ t.image | relative_url }}" alt="{{ t.caption }}" loading="lazy" data-zoom><figcaption>{{ t.caption }}</figcaption></figure>{% endif %}
+        <p class="tag">{{ t.role }}</p>
+        <h3>{{ t.title }}</h3>
+        <p>{{ t.text }}</p>
+        {% if t.link %}<a class="more" href="{{ t.link | relative_url }}" target="_blank" rel="noopener">{{ t.link_label | default: 'Learn more →' }}</a>{% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- BEYOND -->
+<section class="beyond" id="beyond">
+  <div class="wrap">
+    <h2 class="section-title light"><span>06</span>Beyond the Lab</h2>
+    <p class="section-intro">{{ h.beyond.text }}</p>
+    <div class="strip">
+      {% for b in h.beyond.photos %}
+        <figure class="reveal"><img src="{{ b.image | relative_url }}" alt="{{ b.caption }}" loading="lazy" data-zoom><figcaption>{{ b.caption }}</figcaption></figure>
+      {% endfor %}
+    </div>
+    <div class="contact">
+      <h3>Get in touch</h3>
+      <p>I'm always happy to talk about Texas water, karst, and field collaborations.</p>
+      <div class="hero-links">
+        <a class="btn" href="mailto:{{ email }}">{{ email }}</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
