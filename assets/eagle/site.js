@@ -61,7 +61,7 @@
       function go() {
         var fig = img.closest('figure');
         var cap = fig && fig.querySelector('figcaption') ? fig.querySelector('figcaption').textContent : img.alt;
-        open(img.currentSrc || img.src, cap);
+        open(img.dataset.full || img.currentSrc || img.src, cap);
       }
       img.addEventListener('click', go);
       img.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });

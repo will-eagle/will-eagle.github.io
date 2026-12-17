@@ -24,6 +24,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:68px}
 body{background:var(--paper);color:var(--text);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img,video{display:block;max-width:100%}
+picture{display:contents}
 a{color:inherit}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
 
@@ -117,7 +118,11 @@ figcaption{font:11.5px/1.45 var(--mono);color:var(--muted);margin-top:9px}
 .tile:hover img,.tile:hover video{transform:scale(1.035)}
 .tile figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:34px 14px 12px;color:#f1f4f1;background:linear-gradient(180deg,rgba(15,29,25,0),rgba(15,29,25,.85));opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none}
 .tile:hover figcaption,.tile:focus-within figcaption{opacity:1;transform:none}
-@media (hover:none){.tile figcaption{opacity:1;transform:none}}
+@media (hover:none){
+  .tile figcaption{position:static;opacity:1;transform:none;padding:8px 4px 10px;background:none;color:#a9b8b2}
+  .tile:hover img,.tile:hover video{transform:none}
+  .project:hover .pm-frame::before{transform:none}
+}
 
 /* ---------- abstracts ---------- */
 .abstracts{padding-top:110px;padding-bottom:100px}
@@ -242,14 +247,16 @@ figcaption{font:11.5px/1.45 var(--mono);color:var(--muted);margin-top:9px}
 @media (max-width:760px){
   body{font-size:16px}
   .wrap{padding:0 20px}
-  .nav{padding:14px 20px}.nav.scrolled,.nav.solid{padding:12px 20px}
+  .nav{padding:14px 20px}.nav.scrolled,.nav.solid{padding:12px 20px;background:rgba(15,29,25,.96);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .reveal{transform:none;transition:opacity .5s ease}
   .nav-toggle{display:block;color:inherit}
   .nav nav{position:fixed;top:56px;left:0;right:0;flex-direction:column;gap:0;background:rgba(15,29,25,.97);padding:8px 20px 18px;transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
   .nav nav a{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px}
   .nav.open{background:rgba(15,29,25,.97)}
   .nav.open nav{opacity:1;transform:none;pointer-events:auto}
   .hero-inner{padding-bottom:96px}
-  .hero-caption{left:20px;right:auto;bottom:22px}
+  .hero-caption{left:20px;right:20px;bottom:22px}
+  .kicker{letter-spacing:.1em}
   .scroll-cue{display:none}
   .about{padding-top:80px;padding-bottom:80px}
   .about-side{display:block}

@@ -34,7 +34,7 @@ layout: eagle-base
   </div>
   <aside class="about-side">
     <figure class="portrait reveal">
-      <img src="{{ h.about.portrait | relative_url }}" alt="Will Eagle on a beach with snow-capped mountains behind" loading="lazy">
+      {% include eagle-img.liquid src=h.about.portrait alt='Will Eagle on a beach with snow-capped mountains behind' sizes='(max-width: 960px) 100vw, 420px' %}
       <figcaption>{{ h.about.portrait_caption }}</figcaption>
     </figure>
     <dl class="facts">
@@ -52,7 +52,7 @@ layout: eagle-base
       {% if p.page and p.page != '' %}{% assign doc = site.projects | where: 'slug', p.page | first %}{% endif %}
       <article class="project{% cycle '', ' flip' %} reveal">
         <figure class="project-media">
-          <div class="pm-frame"><img src="{{ p.image | relative_url }}" alt="{{ p.alt }}" loading="lazy" data-zoom></div>
+          <div class="pm-frame">{% include eagle-img.liquid src=p.image alt=p.alt sizes='(max-width: 960px) 100vw, 560px' zoom=true %}</div>
           <figcaption>{{ p.caption }}</figcaption>
         </figure>
         <div class="project-body">
@@ -78,7 +78,7 @@ layout: eagle-base
           {% if g.video %}
             <video autoplay muted loop playsinline preload="none" poster="{{ g.poster | relative_url }}" aria-label="{{ g.caption }}"><source src="{{ g.video | relative_url }}" type="video/mp4"></video>
           {% else %}
-            <img src="{{ g.image | relative_url }}" alt="{{ g.caption }}" loading="lazy" data-zoom>
+            {% include eagle-img.liquid src=g.image alt=g.caption sizes='(max-width: 760px) 50vw, 380px' zoom=true %}
           {% endif %}
           <figcaption>{{ g.caption }}</figcaption>
         </figure>
@@ -130,7 +130,7 @@ layout: eagle-base
   <div class="teach-grid">
     {% for t in h.teaching %}
       <article class="teach reveal">
-        {% if t.image %}<figure><img src="{{ t.image | relative_url }}" alt="{{ t.caption }}" loading="lazy" data-zoom><figcaption>{{ t.caption }}</figcaption></figure>{% endif %}
+        {% if t.image %}<figure>{% include eagle-img.liquid src=t.image alt=t.caption sizes='(max-width: 760px) 100vw, (max-width: 960px) 50vw, 360px' zoom=true %}<figcaption>{{ t.caption }}</figcaption></figure>{% endif %}
         <p class="tag">{{ t.role }}</p>
         <h3>{{ t.title }}</h3>
         <p>{{ t.text }}</p>
@@ -147,7 +147,7 @@ layout: eagle-base
     <p class="section-intro">{{ h.beyond.text }}</p>
     <div class="strip">
       {% for b in h.beyond.photos %}
-        <figure class="reveal"><img src="{{ b.image | relative_url }}" alt="{{ b.caption }}" loading="lazy" data-zoom><figcaption>{{ b.caption }}</figcaption></figure>
+        <figure class="reveal">{% include eagle-img.liquid src=b.image alt=b.caption sizes='(max-width: 960px) 50vw, 280px' zoom=true %}<figcaption>{{ b.caption }}</figcaption></figure>
       {% endfor %}
     </div>
     <div class="contact">

@@ -5,7 +5,7 @@ body_class: is-post
 ---
 <article class="post-page">
   <header class="post-hero{% if page.thumbnail %} has-img{% endif %}">
-    {% if page.thumbnail %}<img class="post-hero-img" src="{{ page.thumbnail | relative_url }}" alt="">{% endif %}
+    {% if page.thumbnail %}{% assign hsrc = page.thumbnail | prepend: '/' | replace: '//', '/' %}{% include eagle-img.liquid src=hsrc alt='' class='post-hero-img' sizes='100vw' %}{% endif %}
     <div class="post-hero-shade"></div>
     <div class="wrap post-hero-inner">
       <p class="kicker"><a href="{{ '/blog/' | relative_url }}">Blog</a> · {{ page.date | date: '%B %-d, %Y' }}</p>

@@ -1,7 +1,7 @@
 {% assign p = include.post %}
 <a class="post-card reveal" href="{{ p.url | relative_url }}">
   <div class="post-thumb{% unless p.thumbnail %} empty{% endunless %}">
-    {% if p.thumbnail %}<img src="{{ p.thumbnail | relative_url }}" alt="" loading="lazy">{% else %}<span>{{ p.date | date: '%Y' }}</span>{% endif %}
+    {% if p.thumbnail %}{% assign th = p.thumbnail | prepend: '/' | replace: '//', '/' %}{% include eagle-img.liquid src=th alt='' sizes='(max-width: 760px) 100vw, (max-width: 960px) 50vw, 380px' %}{% else %}<span>{{ p.date | date: '%Y' }}</span>{% endif %}
   </div>
   <div class="post-card-body">
     <p class="tag">{{ p.date | date: '%B %-d, %Y' }}</p>

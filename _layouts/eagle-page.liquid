@@ -6,7 +6,7 @@ body_class: is-post
 <article class="post-page">
   {% assign hero = page.hero_img | default: page.img %}{% if page.hero_img == 'none' %}{% assign hero = nil %}{% endif %}
   <header class="post-hero{% if hero %} has-img{% endif %}">
-    {% if hero %}<img class="post-hero-img" src="{{ hero | relative_url }}" alt="">{% endif %}
+    {% if hero %}{% assign hsrc = hero | prepend: '/' | replace: '//', '/' %}{% include eagle-img.liquid src=hsrc alt='' class='post-hero-img' sizes='100vw' %}{% endif %}
     <div class="post-hero-shade"></div>
     <div class="wrap post-hero-inner">
       <p class="kicker"><a href="{{ '/#research' | relative_url }}">Research</a></p>
