@@ -72,6 +72,73 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
   }
 
+  // Featured blog card: step through posts, newest to oldest, then start over
+  (function () {
+    var card = document.querySelector('.featured-post');
+    var data = document.getElementById('blog-posts');
+    if (!card || !data) return;
+    var posts = [];
+    try { posts = JSON.parse(data.textContent); } catch (e) { return; }
+    if (posts.length < 2) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var thumb = card.querySelector('.fp-thumb');
+    var title = card.querySelector('.fp-body h3');
+    var date = card.querySelector('.fp-date');
+    var desc = card.querySelector('.fp-desc');
+    var useWebp = card.dataset.webp === '1';
+    var cur = 0;
+    var start = card.getAttribute('href');
+    for (var k = 0; k < posts.length; k++) if (posts[k].url === start) { cur = k; break; }
+
+    var visible = true, hover = false;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(card);
+    }
+    card.addEventListener('mouseenter', function () { hover = true; });
+    card.addEventListener('mouseleave', function () { hover = false; });
+    card.addEventListener('focus', function () { hover = true; });
+    card.addEventListener('blur', function () { hover = false; });
+
+    function thumbSrc(p) {
+      if (!p.thumb) return '';
+      if (useWebp && /\.(jpe?g|png)$/i.test(p.thumb)) return p.thumb.replace(/\.(jpe?g|png)$/i, '-800.webp');
+      return p.thumb;
+    }
+    function show(p) {
+      card.classList.add('swapping');
+      setTimeout(function () {
+        card.setAttribute('href', p.url);
+        title.textContent = p.title;
+        date.textContent = p.date;
+        desc.textContent = p.desc;
+        var src = thumbSrc(p);
+        if (src) {
+          thumb.classList.remove('empty');
+          thumb.innerHTML = '';
+          var img = new Image(); img.alt = ''; img.src = src;
+          img.style.cssText = 'width:100%;height:100%;object-fit:cover';
+          thumb.appendChild(img);
+        } else {
+          thumb.classList.add('empty');
+          thumb.innerHTML = '<span></span>';
+          thumb.firstChild.textContent = p.year;
+        }
+        card.classList.remove('swapping');
+      }, 650);
+    }
+    function step() {
+      if (!visible || hover || document.hidden) return;
+      cur = (cur + 1) % posts.length;
+      var p = posts[cur], src = thumbSrc(p);
+      if (!src) { show(p); return; }
+      var pre = new Image();
+      pre.onload = pre.onerror = function () { show(p); };
+      pre.src = src;
+    }
+    setInterval(step, 7000);
+  })();
+
   // Field mosaic: each tile slowly cross-fades to another photo, staggered
   (function () {
     var mosaic = document.querySelector('.mosaic');

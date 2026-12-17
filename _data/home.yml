@@ -239,9 +239,9 @@ abstracts:
     doi: 10.1130/abs/2025NE-407530
     link:
 
-# Featured blog post, shown under the About text. Set "featured" to the post's
-# file name without the date (e.g. gsa-connects for 2025-10-01-gsa-connects.md).
-# Leave it blank to feature the newest post automatically.
+# Blog card under the About text. It cycles through every post, newest to
+# oldest, every ~7 s (pauses on hover). "featured" picks which post it starts
+# on: the post's file name without the date (e.g. gsa-connects). Blank = newest.
 blog:
   featured:
 

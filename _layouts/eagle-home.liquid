@@ -35,17 +35,18 @@ layout: eagle-base
     {% if h.blog.featured and h.blog.featured != '' %}{% assign fp = site.posts | where: 'slug', h.blog.featured | first %}{% endif %}
     {% unless fp %}{% assign fp = site.posts | first %}{% endunless %}
     {% if fp %}
-    <a class="featured-post reveal" href="{{ fp.url | relative_url }}">
+    <a class="featured-post reveal" href="{{ fp.url | relative_url }}" data-webp="{% if site.imagemagick.enabled %}1{% endif %}">
       <div class="fp-thumb{% unless fp.thumbnail %} empty{% endunless %}">
         {% if fp.thumbnail %}{% assign fth = fp.thumbnail | prepend: '/' | replace: '//', '/' %}{% include eagle-img.liquid src=fth alt='' sizes='(max-width: 760px) 100vw, 300px' %}{% else %}<span>{{ fp.date | date: '%Y' }}</span>{% endif %}
       </div>
       <div class="fp-body">
-        <p class="tag">From the blog · {{ fp.date | date: '%B %-d, %Y' }}</p>
+        <p class="tag">From the blog · <span class="fp-date">{{ fp.date | date: '%B %-d, %Y' }}</span></p>
         <h3>{{ fp.title }}</h3>
-        {% if fp.description %}<p>{{ fp.description }}</p>{% endif %}
+        <p class="fp-desc">{{ fp.description }}</p>
         <span class="more">Read the post →</span>
       </div>
     </a>
+    <script type="application/json" id="blog-posts">[{% for post in site.posts %}{% if post.thumbnail %}{% assign pth = post.thumbnail | prepend: '/' | replace: '//', '/' | relative_url %}{% else %}{% assign pth = '' %}{% endif %}{"url":{{ post.url | relative_url | jsonify }},"title":{{ post.title | jsonify }},"date":{{ post.date | date: '%B %-d, %Y' | jsonify }},"year":{{ post.date | date: '%Y' | jsonify }},"desc":{{ post.description | default: '' | jsonify }},"thumb":{{ pth | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
     <p class="fp-all"><a href="{{ '/blog/' | relative_url }}">All posts →</a></p>
     {% endif %}
   </div>
